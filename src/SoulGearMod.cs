@@ -47,6 +47,44 @@ namespace SoulGear
         // WatchedAttributes, the block entity data in (non-watched) Attributes.
         public const string CARRYON_ATTR = "carryon:Carried";
 
+        public override void StartPre(ICoreAPI api)
+        {
+            base.StartPre(api);
+            SoulGearConfig.Load(api);
+        }
+
+        /// <summary>
+        /// Two grid recipes ship: the original and a harder one with a temporal gear
+        /// in the middle. Which one is enabled follows the config. This runs before
+        /// the game's recipe loader (its ExecuteOrder is 1.0, ours is the default
+        /// 0.1), so flipping the "enabled" flag in the asset bytes is enough.
+        /// </summary>
+        public override void AssetsLoaded(ICoreAPI api)
+        {
+            base.AssetsLoaded(api);
+            if (api.Side != EnumAppSide.Server) return;
+            bool temporal = SoulGearConfig.Current.UseTemporalGearRecipe;
+            SetRecipeEnabled(api, "recipes/grid/soulgear.json", !temporal);
+            SetRecipeEnabled(api, "recipes/grid/soulgear-temporal.json", temporal);
+            api.Logger.Notification("[SoulGear] recipe: {0}", temporal ? "temporal gear variant" : "rusty gears (default)");
+        }
+
+        private static void SetRecipeEnabled(ICoreAPI api, string path, bool enabled)
+        {
+            try
+            {
+                IAsset asset = api.Assets.TryGet(new AssetLocation("soulgear", path));
+                if (asset == null) { api.Logger.Warning("[SoulGear] recipe asset missing: {0}", path); return; }
+                var json = Newtonsoft.Json.Linq.JObject.Parse(asset.ToText());
+                json["enabled"] = enabled;
+                asset.Data = Encoding.UTF8.GetBytes(json.ToString());
+            }
+            catch (Exception e)
+            {
+                api.Logger.Warning("[SoulGear] could not set enabled={0} on {1}: {2}", enabled, path, e.Message);
+            }
+        }
+
         public override void Start(ICoreAPI api)
         {
             base.Start(api);
