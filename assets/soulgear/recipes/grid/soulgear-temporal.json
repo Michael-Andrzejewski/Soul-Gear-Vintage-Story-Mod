@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "ingredientPattern": "_G_,GTG,_G_",
+  "width": 3,
+  "height": 3,
+  "ingredients": {
+    "G": {
+      "type": "item",
+      "code": "game:gear-rusty"
+    },
+    "T": {
+      "type": "item",
+      "code": "game:gear-temporal"
+    }
+  },
+  "output": {
+    "type": "item",
+    "code": "soulgear:soulgear",
+    "quantity": 1
+  }
+}
