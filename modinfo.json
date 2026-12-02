@@ -3,7 +3,7 @@
   "modid": "soulgear",
   "name": "Soul Gear",
   "authors": ["Soareverix"],
-  "description": "Adds the Soul Gear - a craftable item that grants one charge of keep inventory on death. Use it like a temporal gear, but instead of setting your spawn point, it protects your inventory for your next death.",
+  "description": "Adds the Soul Gear, a craftable item that grants one charge of keep-inventory on death. Use it like a temporal gear: instead of setting your spawn point, it protects your inventory on your next death.",
   "version": "1.5.0",
   "side": "Universal",
   "website": "https://github.com/Soareverix/Soul-Gear-Vintage-Story-Mod",
